@@ -6,6 +6,7 @@ on:
     branches: [rtl8762g]
     paths:
       - "app/boards/shields/keychron_q1_ultra_ansi/**"
+      - "app/src/**"
       - ".github/workflows/q1u-build.yml"
 
 jobs:
