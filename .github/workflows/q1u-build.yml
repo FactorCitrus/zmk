@@ -23,14 +23,14 @@ jobs:
       - name: West Zephyr export
         run: west zephyr-export
       - name: Build Q1U
-        run: west build -s app -p -b rtl8762gku -- -DSHIELD=keychron_q1_ultra_ansi
+        working-directory: app
+        run: west build -p -b keychron -- -DSHIELD=keychron_q1_ultra_ansi
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: q1u-firmware
           path: |
-            build/zephyr/zephyr.hex
-            build/zephyr/zephyr.bin
-            build/zephyr/zmk.hex
-            build/zephyr/zmk.bin
+            app/build/zephyr/zmk.elf
+            app/build/zephyr/zmk.hex
+            app/build/zephyr/zmk.bin
           if-no-files-found: warn
