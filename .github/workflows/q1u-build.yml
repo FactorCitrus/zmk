@@ -1,0 +1,36 @@
+name: Q1U Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [rtl8762g]
+    paths:
+      - "app/boards/shields/keychron_q1_ultra_ansi/**"
+      - ".github/workflows/q1u-build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: docker.io/zmkfirmware/zmk-dev-arm:3.5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: West Init
+        run: west init -l app
+      - name: West Update
+        run: west update
+      - name: West Zephyr export
+        run: west zephyr-export
+      - name: Build Q1U
+        run: west build -s app -p -b rtl8762gku -- -DSHIELD=keychron_q1_ultra_ansi
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: q1u-firmware
+          path: |
+            build/zephyr/zephyr.hex
+            build/zephyr/zephyr.bin
+            build/zephyr/zmk.hex
+            build/zephyr/zmk.bin
+          if-no-files-found: warn
