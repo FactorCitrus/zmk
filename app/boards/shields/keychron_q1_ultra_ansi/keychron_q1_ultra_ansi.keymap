@@ -211,7 +211,7 @@
         //keychron control
         &mo 2      &kc SEL_BLE       &kc SEL_PPT     &kc SEL_USB          &kc BATCHG
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
         //mac fn layer
         layer_one  {
@@ -240,7 +240,7 @@
         //keychron control
         &none       &kc SEL_BLE        &kc SEL_PPT      &kc SEL_USB            &kc BATCHG
         >;
-        sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+        sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
         //win fn layer
         layer_three {
